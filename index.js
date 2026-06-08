@@ -41,7 +41,7 @@ button.addEventListener('click', () => {
      localStorage.setItem("products", JSON.stringify(products));
 
     displayProducts(products);
-
+    updateStats();
     // clear inputs
     nameInput.value = '';
     priceInput.value = '';
@@ -95,6 +95,7 @@ container.addEventListener('click', (event) => {
         products = products.filter(product => product.id !== id);
 
         displayProducts(products);
+        updateStats();
         localStorage.setItem("products", JSON.stringify(products));
     }
 
@@ -112,4 +113,23 @@ container.addEventListener('click', (event) => {
     }
 });
 
+function updateStats() {
+
+    // TOTAL PRODUCTS
+    document.getElementById("total").textContent = products.length;
+
+    // TOTAL VALUE (price × stock)
+    const totalValue = products.reduce((sum, product) => {
+        return sum + (product.price * product.stock);
+    }, 0);
+
+    document.getElementById("value").textContent = totalValue;
+
+    // UNIQUE CATEGORIES
+    const categories = new Set(products.map(p => p.category));
+
+    document.getElementById("cats").textContent = categories.size;
+}
+
 displayProducts(products);
+updateStats();
