@@ -1,5 +1,4 @@
-let products = [];
-
+let products = JSON.parse(localStorage.getItem("products")) || [];
 let editingId = null; //  important for update mode
 
 const nameInput = document.getElementById('name');
@@ -35,7 +34,11 @@ button.addEventListener('click', () => {
     } else {
         //  CREATE MODE
         products.push(newProduct);
+
+        localStorage.setItem("products", JSON.stringify(products));
     }
+
+     localStorage.setItem("products", JSON.stringify(products));
 
     displayProducts(products);
 
@@ -92,6 +95,7 @@ container.addEventListener('click', (event) => {
         products = products.filter(product => product.id !== id);
 
         displayProducts(products);
+        localStorage.setItem("products", JSON.stringify(products));
     }
 
     // EDIT
@@ -107,3 +111,5 @@ container.addEventListener('click', (event) => {
         editingId = id; // switch to edit mode
     }
 });
+
+displayProducts(products);
